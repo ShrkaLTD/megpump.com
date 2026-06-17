@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blue-500: #3058b5;
+  --color-blue-600: #204191;
+  --color-blue-700: #162d64;
+  --color-blue-400: #c7beb8;
+  --color-blue-100: #ebf0f9;
+  --font-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-arabic: "Cairo", sans-serif;
+}
+
+@layer base {
+  [dir="rtl"] {
+    --font-serif: "Cairo", sans-serif;
+    --font-sans: "Cairo", sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  h1, h2, h3, h4, h5, h6, .font-serif, .title-fs, .hero-fs {
+    font-style: italic !important;
+  }
+  body {
+    @apply font-sans antialiased text-gray-900 bg-white;
+  }
+  [dir="rtl"] body {
+    @apply font-arabic;
+  }
+  .iframe-container iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+  }
+}
+
+.phone-input-container .react-international-phone-input {
+  border: none !important;
+  background: transparent !important;
+}
+
+.react-international-phone-country-selector-dropdown {
+  border-radius: 1rem !important; /* rounded-2xl */
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25) !important; /* shadow-2xl */
+  border-color: #f3f4f6 !important; /* border-gray-100 */
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+  margin-top: 0.25rem !important;
+  overflow: hidden !important;
+  z-index: 110 !important;
+}
+
+.react-international-phone-country-selector-list-item {
+  padding-left: 1rem !important;
+  padding-right: 1rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+  transition-duration: 150ms !important;
+}
+
+.react-international-phone-country-selector-list-item:hover {
+  background-color: #f9fafb !important; /* hover:bg-gray-50 */
+}
+
+.react-international-phone-country-selector-list-item--selected {
+  background-color: #ebf0f9 !important; /* bg-blue-50 */
+  color: #204191 !important; /* text-blue-600 */
+}

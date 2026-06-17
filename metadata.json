@@ -1,0 +1,8 @@
+{
+  "name": "megpump.com",
+  "description": "A multisite platform with subdomain routing and Google Sheets integration, supporting Arabic and English subsites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

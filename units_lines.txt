@@ -1,0 +1,14 @@
+239:    { labelEn: settings?.nav_units_en || 'Units', labelAr: settings?.nav_units_ar || 'الوحدات', icon: LayoutGrid, href: isAr ? '/ar/units' : '/units' },
+503:function UnitsPage({ units, settings, lang, onBook }: { units: any[], settings: any, lang: 'en' | 'ar', onBook: (name: string) => void }) {
+509:    : (settings?.seo_title_units_en || `Available Units | ${siteName}`);
+529:            {isAr ? (settings?.nav_units_ar || 'الوحدات المتاحة') : (settings?.nav_units_en || 'Units')}
+532:            {isAr ? (settings?.units_title_ar || 'اختر وحدتك المثالية') : (settings?.units_title_en || 'Our Unit Portfolio')}
+1275:                { id: 'units', en: mainData?.settings?.nav_units_en || 'Units', ar: mainData?.settings?.nav_units_ar || 'الوحدات', href: isAr ? '/ar/units' : '/units' },
+1413:                      {isAr ? 'وحداتنا' : 'Our Units'}
+1437:                      {isAr ? 'عرض كل الوحدات' : 'View All Units'}
+1471:          <Route path="/units" element={<UnitsPage units={units} settings={mainData?.settings} lang={lang} onBook={(name) => setBookingItem(name)} />} />
+1475:          <Route path="/units/:id" element={<UnitDetails lang={lang} settings={mainData?.settings} units={mainData?.units} />} />
+1554:function UnitDetails({ lang, settings, units }: { lang: 'en' | 'ar', settings: any, units: any[] | undefined }) {
+1562:      <h2 className="text-3xl font-bold">{isAr ? 'الوحدة غير موجودة' : 'Unit Not Found'}</h2>
+1565:        {isAr ? 'العودة للوحدات' : 'Back to Units'}
+1621:              <span className="text-blue-600 font-bold uppercase tracking-[0.3em] text-sm">{isAr ? 'تفاصيل الوحدة' : 'Unit Architecture'}</span>
