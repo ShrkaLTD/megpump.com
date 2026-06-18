@@ -1834,7 +1834,7 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
               </section>
 
               {/* LIVE FROM VENECIA */}
-              {(live && live.length > 0) && (
+              {(live && live.length > 0 && mainData?.settings?.live_status?.trim()?.toLowerCase() !== 'hide') && (
                 <section id="live" className="py-24 bg-black overflow-hidden relative text-white">
                   <div className="absolute inset-0 opacity-20 pointer-events-none">
                      <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-black" />
