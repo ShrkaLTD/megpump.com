@@ -2022,61 +2022,7 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
                  </div>
               </section>
 
-              {/* LOCATION SECTION (HOME) */}
-              <section id="location" className="py-24 bg-white overflow-hidden no-custom-fs">
-                <div className="max-w-[1600px] mx-auto px-6 space-y-16">
-                   <div className="text-center space-y-4">
-                     <span className="text-blue-600 font-bold uppercase tracking-[0.3em] text-sm">
-                       {isAr ? 'الموقع' : 'Location'}
-                     </span>
-                     <h2 className="text-5xl font-serif">
-                       {isAr ? (mainData?.settings?.home_location_ar || 'موقعنا') : (mainData?.settings?.home_location_en || 'Our Location')}
-                     </h2>
-                   </div>
-                   
-                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                     <div className={cn("lg:col-span-4 space-y-8", isAr && "text-right")} dir={isAr ? "rtl" : "ltr"}>
-                       <div className="space-y-4">
-                         <h3 className="text-2xl font-bold text-gray-900">
-                           {isAr ? 'كيف تصل إلينا' : 'How to reach us'}
-                         </h3>
-                         <p className="text-gray-600 leading-relaxed text-lg">
-                           {isAr ? 'نحن في موقع استراتيجي يسهل الوصول إليه من عدة طرق رئيسية.' : 'We are in a strategic location easily accessible from major roads.'}
-                         </p>
-                       </div>
-                       
-                       {locations && locations.length > 0 && (
-                         <div className="space-y-6">
-                           <h4 className="text-lg font-bold text-gray-900 border-b pb-4">
-                             {isAr ? 'أهم المعالم القريبة' : 'Most Known Areas Around'}
-                           </h4>
-                           <div className="space-y-4">
-                             {locations.map((loc: any, idx: number) => (
-                               <div key={loc.location_key || idx} className="flex items-center gap-4 bg-gray-50 p-4 rounded-2xl hover:bg-blue-50 transition-colors border border-gray-100">
-                                 <div className="w-12 h-12 bg-blue-100 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
-                                   <LucideIcon name={loc.location_icon} className="w-6 h-6" />
-                                 </div>
-                                 <span className="font-bold text-gray-800 text-lg">
-                                   {isAr ? loc.location_ar : loc.location_en}
-                                 </span>
-                               </div>
-                             ))}
-                           </div>
-                         </div>
-                       )}
-                     </div>
 
-                     <div className="lg:col-span-8">
-                       <div 
-                         className="h-[500px] lg:h-[600px] w-full rounded-[40px] overflow-hidden shadow-2xl border-8 border-gray-100 relative iframe-container"
-                         dangerouslySetInnerHTML={{ 
-                           __html: mainData?.settings?.map_html || '' 
-                         }}
-                       />
-                     </div>
-                   </div>
-                </div>
-              </section>
             </>
           } />
           <Route path={getRelativePath(mainData?.settings, isAr, 'about', 'about')} element={<AboutPage settings={mainData?.settings} lang={lang} />} />
