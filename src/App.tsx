@@ -52,6 +52,11 @@ const LucideIcon = ({ name, className }: { name: string, className?: string }) =
   return <FinalIcon className={className} />;
 };
 
+const GLOBAL_SEO_TITLE = 'MEG PUMP';
+const GLOBAL_SEO_DESCRIPTION = 'MEG Pump';
+const GLOBAL_SEO_KEYWORDS = 'MEG PUMP';
+const GLOBAL_SEO_OG_IMAGE = '/images/1NoAqyFg-5cI_ag_AXoAyLcxGOu_psFCb.jpg';
+
 function ScrollToTop() {
   const { pathname } = useLocation();
 
@@ -513,12 +518,14 @@ function AboutPage({ settings, lang }: { settings: any, lang: 'en' | 'ar' }) {
   return (
     <div className="py-32 min-h-screen">
       <Helmet>
-        <title>{pageTitle}</title>
-        {pageDesc && <meta name="description" content={pageDesc} />}
-        {pageKeywords && <meta name="keywords" content={pageKeywords} />}
-        <meta property="og:title" content={pageTitle} />
-        {pageDesc && <meta property="og:description" content={pageDesc} />}
-        <meta property="og:image" content={settings?.about_og || settings?.about_image_url} />
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={settings?.about_og || settings?.about_image_url || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <section className="max-w-[1600px] mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
@@ -585,7 +592,7 @@ function AboutPage({ settings, lang }: { settings: any, lang: 'en' | 'ar' }) {
           <div className="relative group order-1 lg:order-2">
             <div className="absolute -inset-4 bg-blue-600/5 rounded-[40px] transform rotate-3 group-hover:rotate-1 transition-transform"></div>
             <img 
-              src={settings?.about_image_url || "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1000&auto=format&fit=crop"} 
+              src={settings?.about_image_url || "/images/1uIwtqt5bHyXcQT4BAlvZyyAerzHfsVtI.jpg"} 
               alt="megpump.com View" 
               className="relative w-full aspect-[4/5] object-cover rounded-[40px]"
               referrerPolicy="no-referrer"
@@ -612,12 +619,14 @@ function FacilitiesPage({ features, settings, lang }: { features: any[], setting
   return (
     <div className="py-32 min-h-screen">
       <Helmet>
-        <title>{pageTitle}</title>
-        {pageDesc && <meta name="description" content={pageDesc} />}
-        {pageKeywords && <meta name="keywords" content={pageKeywords} />}
-        <meta property="og:title" content={pageTitle} />
-        {pageDesc && <meta property="og:description" content={pageDesc} />}
-        {settings?.facilities_og && <meta property="og:image" content={settings.facilities_og} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={settings?.facilities_og || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <section className="max-w-[1600px] mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto space-y-6 mb-24">
@@ -668,11 +677,14 @@ function UnitsPage({ units, settings, lang, onBook }: { units: any[], settings: 
   return (
     <div className="py-32 min-h-screen bg-gray-50/50">
       <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc || (isAr ? 'تصفح أفضل الخدمات في ميج بومب' : 'Browse the best services in megpump.com')} />
-        {pageKeywords && <meta name="keywords" content={pageKeywords} />}
-        <meta property="og:title" content={pageTitle} />
-        {settings?.units_og && <meta property="og:image" content={settings.units_og} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={settings?.units_og || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <section className="max-w-[1600px] mx-auto px-6">
         <div className="text-center space-y-4 mb-20">
@@ -1037,11 +1049,14 @@ function GalleryPage({ gallery, settings, lang }: { gallery: any[], settings: an
   return (
     <div className="py-32 min-h-screen">
       <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc} />
-        {pageKeywords && <meta name="keywords" content={pageKeywords} />}
-        <meta property="og:title" content={pageTitle} />
-        {settings?.gallery_og && <meta property="og:image" content={settings.gallery_og} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={settings?.gallery_og || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <section className="max-w-[1600px] mx-auto px-6 space-y-20">
         <div className="text-center space-y-6">
@@ -1080,7 +1095,7 @@ function GalleryPage({ gallery, settings, lang }: { gallery: any[], settings: an
             {filteredGallery.map((img: any, i: number) => (
                <motion.div 
                  layout
-                 key={img.id || i}
+                 key={img.id || img.url || i}
                  initial={{ opacity: 0, scale: 0.9 }}
                  animate={{ opacity: 1, scale: 1 }}
                  exit={{ opacity: 0, scale: 0.9 }}
@@ -1128,11 +1143,14 @@ function ContactPage({ settings, lang }: { settings: any, lang: 'en' | 'ar' }) {
   return (
     <div className="py-32 min-h-screen">
       <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc} />
-        {pageKeywords && <meta name="keywords" content={pageKeywords} />}
-        <meta property="og:title" content={pageTitle} />
-        {settings?.contact_og && <meta property="og:image" content={settings.contact_og} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={settings?.contact_og || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <section className="max-w-[1600px] mx-auto px-6 space-y-20">
         <div className="text-center space-y-6">
@@ -1243,11 +1261,14 @@ function NewsList({ news, settings, lang }: { news: any[], settings: any, lang: 
   return (
     <div className="py-32 max-w-[1600px] mx-auto px-6 min-h-screen">
       <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc} />
-        {pageKeywords && <meta name="keywords" content={pageKeywords} />}
-        <meta property="og:title" content={pageTitle} />
-        {settings?.news_og && <meta property="og:image" content={settings.news_og} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={settings?.news_og || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <div className="space-y-4 mb-16 text-center">
         <span className="text-blue-600 font-bold uppercase tracking-[0.3em] text-sm flex items-center justify-center gap-3">
@@ -1345,13 +1366,15 @@ function NewsDetail({ news, lang, settings }: { news: any[], lang: 'en' | 'ar', 
   return (
     <div className="py-32 max-w-[1000px] mx-auto px-6">
       <Helmet>
-        <title>{siteName} - {item.title}</title>
-        {item.keywords && <meta name="keywords" content={item.keywords} />}
-        {item.description && <meta name="description" content={item.description} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
         <meta property="og:type" content="article" />
-        <meta property="og:title" content={item.title} />
-        {item.description && <meta property="og:description" content={item.description} />}
-        {item.image_url && <meta property="og:image" content={item.image_url} />}
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={item.image_url || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
 
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="space-y-12">
@@ -1481,14 +1504,14 @@ function LogoImage({ settings, isAr }: { settings: any, isAr: boolean }) {
 function PageLoader() {
   const cachedData = (() => {
     try {
-      const cached = localStorage.getItem('megpump_main_data_v1');
+      const cached = localStorage.getItem('megpump_main_data_v2');
       if (cached) return JSON.parse(cached);
     } catch (e) {}
     return null;
   })();
 
-  // Use the provided Google Drive image as the primary loader
-  const favicon = "https://lh3.googleusercontent.com/u/0/d/1yU99eJ4qKMCKHLJjYGTU_d3gPoy9tnfk";
+  // Use local image as the primary loader
+  const favicon = "/images/1yU99eJ4qKMCKHLJjYGTU_d3gPoy9tnfk.png";
 
   return (
     <div className="min-h-screen bg-white flex items-center justify-center text-center">
@@ -1544,7 +1567,7 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
     units: any[], slideshow: string[], why: any[], gallery: any[], settings: any, stats: any[], news: any[], logos: any[], locations?: any[], live?: any[]
   } | null>(() => {
     try {
-      const cached = localStorage.getItem('megpump_main_data_v1');
+      const cached = localStorage.getItem('megpump_main_data_v2');
       if (cached) return JSON.parse(cached);
     } catch (e) {}
     return null;
@@ -1558,7 +1581,7 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
       })
       .then(data => {
         setMainData(data);
-        localStorage.setItem('megpump_main_data_v1', JSON.stringify(data));
+        localStorage.setItem('megpump_main_data_v2', JSON.stringify(data));
       })
       .catch((err) => {
         console.error('Fetch error:', err);
@@ -1657,28 +1680,21 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
   return (
     <div className={cn("min-h-screen bg-white text-gray-900", isAr ? "font-arabic" : "font-sans")} dir={isAr ? "rtl" : "ltr"}>
       <Helmet>
-        <title>{isAr 
-          ? (mainData?.settings?.seo_title_home_ar || mainData?.settings?.seo_home_title_ar || `${mainData?.settings?.site_name_ar || 'ميج بومب'} - ${mainData?.settings?.home_title_ar || 'الرئيسية'}`) 
-          : (mainData?.settings?.seo_title_home_en || mainData?.settings?.seo_home_title_en || `${mainData?.settings?.site_name_en || 'megpump.com'} - ${mainData?.settings?.home_title_en || 'Home'}`)}
-        </title>
-        <meta name="description" content={isAr 
-          ? (mainData?.settings?.seo_desc_home_ar || mainData?.settings?.footer_desc_ar || 'منصة مواقع متعددة احترافية') 
-          : (mainData?.settings?.seo_desc_home_en || mainData?.settings?.footer_desc_en || 'Professional multisite platform manager')} 
-        />
-        {isAr 
-          ? mainData?.settings?.seo_keywords_home_ar && <meta name="keywords" content={mainData.settings.seo_keywords_home_ar} />
-          : mainData?.settings?.seo_keywords_home_en && <meta name="keywords" content={mainData.settings.seo_keywords_home_en} />
-        }
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
         {mainData?.settings?.favicon_url && <link rel="icon" href={mainData.settings.favicon_url} media="(prefers-color-scheme: light)" />}
         {mainData?.settings?.favicon_dark_url && <link rel="icon" href={mainData.settings.favicon_dark_url} media="(prefers-color-scheme: dark)" />}
         {mainData?.settings?.favicon_url && !mainData?.settings?.favicon_dark_url && <link rel="icon" href={mainData.settings.favicon_url} />}
         {!mainData?.settings?.favicon_url && mainData?.settings?.favicon_dark_url && <link rel="icon" href={mainData.settings.favicon_dark_url} />}
         <meta property="og:type" content="website" />
-        <meta property="og:title" content={isAr 
-          ? (mainData?.settings?.seo_title_home_ar || mainData?.settings?.site_name_ar) 
-          : (mainData?.settings?.seo_title_home_en || mainData?.settings?.site_name_en)} 
-        />
-        <meta property="og:image" content={mainData?.settings?.home_og || mainData?.slideshow?.[0] || mainData?.settings?.about_image_url} />
+        <meta property="og:site_name" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={mainData?.settings?.home_og || mainData?.slideshow?.[0] || mainData?.settings?.about_image_url || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
         <style>
           {`
             :root {
@@ -1824,7 +1840,7 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
                   </div>
                   <div className="relative group order-1 lg:order-2">
                     <img 
-                      src={mainData?.settings?.about_image_url || "https://picsum.photos/seed/about/800/1000"} 
+                      src={mainData?.settings?.about_image_url || "/images/1uIwtqt5bHyXcQT4BAlvZyyAerzHfsVtI.jpg"} 
                       alt="About" 
                       className="w-full aspect-[4/5] object-cover rounded-[40px]"
                       referrerPolicy="no-referrer"
@@ -2010,8 +2026,8 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
                       </h2>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                       {gallery.slice(0, 4).map((img: any) => (
-                         <div key={img.id} className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg group">
+                       {gallery.slice(0, 4).map((img: any, idx: number) => (
+                         <div key={img.id || img.url || idx} className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg group">
                             <img src={img.url} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" referrerPolicy="no-referrer" />
                          </div>
                        ))}
@@ -2037,7 +2053,6 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
           <Route path={getRelativePath(mainData?.settings, isAr, 'partners', 'partners')} element={<LogosPage type="partners" lang={lang} settings={mainData?.settings} logos={(mainData?.logos || []).filter((l: any) => l.type?.toLowerCase() === 'partner')} />} />
           <Route path={getRelativePath(mainData?.settings, isAr, 'clients', 'clients')} element={<LogosPage type="clients" lang={lang} settings={mainData?.settings} logos={(mainData?.logos || []).filter((l: any) => l.type?.toLowerCase() === 'client')} />} />
           <Route path="/portfolio" element={<Navigate to={`/${getRelativePath(mainData?.settings, isAr, 'clients', 'clients')}`} replace />} />
-          <Route path="/data" element={<AdminDashboard />} />
         </Routes>
       </main>
 
@@ -2241,488 +2256,6 @@ function MainSite({ lang }: { lang: 'en' | 'ar' }) {
   );
 }
 
-function AdminDashboard() {
-  const [isLoggedIn, setIsLoggedIn] = useState(!!localStorage.getItem('admin_token'));
-  const [sheets, setSheets] = useState<any>(null);
-  const [activeTab, setActiveTab] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [saving, setSaving] = useState(false);
-  const [clearingCache, setClearingCache] = useState(false);
-  const [message, setMessage] = useState('');
-  const [showCacheStats, setShowCacheStats] = useState(false);
-  const [cacheStats, setCacheStats] = useState<any>(null);
-  const [loadingStats, setLoadingStats] = useState(false);
-  const [settingsActiveTab, setSettingsActiveTab] = useState('Global');
-  const [searchQuery, setSearchQuery] = useState('');
-
-  const settingsCategories = [
-    'All', 'Global', 'Home', 'About', 'Gallery', 'Packages', 'News', 'Contact', 'Navigation', 'Footer', 'Typography', 'Styling', 'SEO', 'Social Media', 'Pages'
-  ];
-
-  const getCategory = (key: string) => {
-    const k = (key || '').toLowerCase();
-    if (k.includes('font_size') || k.includes('font_family') || k.includes('typography')) return 'Typography';
-    if (k.startsWith('hero_') || k.startsWith('home_') || k.startsWith('slideshow_') || k.startsWith('live_')) return 'Home';
-    if (k.startsWith('about_')) return 'About';
-    if (k.startsWith('gallery_')) return 'Gallery';
-    if (k.startsWith('units_') || k.startsWith('package_') || k.startsWith('packages_')) return 'Packages';
-    if (k.startsWith('news_')) return 'News';
-    if (k.startsWith('contact_') || k.startsWith('address_') || k.startsWith('map_') || k.startsWith('whatsapp_') || k.startsWith('phone_')) return 'Contact';
-    if (k.startsWith('nav_')) return 'Navigation';
-    if (k.startsWith('footer_')) return 'Footer';
-    if (k.startsWith('url_')) return 'URLs';
-    if (k.startsWith('seo_')) return 'SEO';
-    if (k.startsWith('brand_') || k.startsWith('color_') || k.startsWith('accent_') || k.startsWith('bg_')) return 'Styling';
-    if (k.startsWith('social_') || k.includes('facebook') || k.includes('instagram') || k.includes('twitter')) return 'Social Media';
-    if (k.includes('page_') || k.includes('section_')) return 'Pages';
-    return 'Global';
-  };
-
-  const fetchAllData = async () => {
-    setLoading(true);
-    try {
-      const res = await fetch('/api/admin/all-data');
-      if (!res.ok) throw new Error('Failed to fetch data');
-      const data = await res.json();
-      setSheets(data.sheets);
-      if (!activeTab && Object.keys(data.sheets).length > 0) {
-        setActiveTab(Object.keys(data.sheets)[0]);
-      }
-    } catch (err) {
-      console.error(err);
-      setMessage('Error fetching data');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (isLoggedIn) {
-      fetchAllData();
-    }
-  }, [isLoggedIn]);
-
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const username = formData.get('username');
-    const password = formData.get('password');
-
-    try {
-      const res = await fetch('/api/admin/login', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password })
-      });
-      if (res.ok) {
-        const data = await res.json();
-        localStorage.setItem('admin_token', data.token);
-        setIsLoggedIn(true);
-      } else {
-        alert('Invalid credentials');
-      }
-    } catch (err) {
-      alert('Login error');
-    }
-  };
-
-  const handleUpdate = async () => {
-    if (!activeTab || !sheets[activeTab]) return;
-    setSaving(true);
-    setMessage('');
-    try {
-      const res = await fetch('/api/admin/update-sheet', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          sheetName: activeTab,
-          values: sheets[activeTab]
-        })
-      });
-      if (res.ok) {
-        setMessage('Saved successfully!');
-      } else {
-        throw new Error('Save failed');
-      }
-    } catch (err) {
-      setMessage('Error saving data');
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleClearCache = async () => {
-    if (!confirm('Are you sure you want to clear the site cache? This will refresh all data and images from the source.')) return;
-    setClearingCache(true);
-    setMessage('');
-    try {
-      // Clear server-side cache
-      const res = await fetch('/api/admin/clear-cache', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' }
-      });
-      
-      // Clear all local browser cache
-      localStorage.clear();
-      
-      if (res.ok) {
-        const data = await res.json();
-        setMessage(`Cache cleared! Images: ${data.clearedImages || 0}, Data: ${data.clearedData || 0} removed. Refreshing page...`);
-        // Refresh to get new data
-        setTimeout(() => window.location.reload(), 1500);
-      } else {
-        throw new Error('Failed to clear server cache');
-      }
-    } catch (err: any) {
-      setMessage(`Error: ${err.message}`);
-    } finally {
-      setClearingCache(false);
-    }
-  };
-
-  const fetchCacheStats = async () => {
-    setLoadingStats(true);
-    try {
-      const res = await fetch('/api/admin/cache-stats');
-      if (res.ok) {
-        const data = await res.json();
-        setCacheStats(data);
-      }
-    } catch (err) {
-      console.error('Error fetching cache stats:', err);
-    } finally {
-      setLoadingStats(false);
-    }
-  };
-
-  useEffect(() => {
-    if (showCacheStats) {
-      fetchCacheStats();
-    }
-  }, [showCacheStats]);
-
-  const handleCellChange = (rowIndex: number, colIndex: number, value: string) => {
-    setSheets((prev: any) => {
-      const updated = { ...prev };
-      const sheetData = [...updated[activeTab]];
-      sheetData[rowIndex] = [...sheetData[rowIndex]];
-      sheetData[rowIndex][colIndex] = value;
-      updated[activeTab] = sheetData;
-      return updated;
-    });
-  };
-
-  const addRow = () => {
-    setSheets((prev: any) => {
-      const updated = { ...prev };
-      const sheetData = [...updated[activeTab]];
-      const numCols = sheetData[0]?.length || 1;
-      sheetData.push(new Array(numCols).fill(''));
-      updated[activeTab] = sheetData;
-      return updated;
-    });
-  };
-
-  const deleteRow = (index: number) => {
-    if (index === 0) return; // Prevent deleting header
-    if (!confirm('Are you sure?')) return;
-    setSheets((prev: any) => {
-      const updated = { ...prev };
-      const sheetData = [...updated[activeTab]];
-      sheetData.splice(index, 1);
-      updated[activeTab] = sheetData;
-      return updated;
-    });
-  };
-
-  if (!isLoggedIn) {
-    return (
-      <div className="min-h-screen bg-gray-100 flex items-center justify-center p-6">
-        <form onSubmit={handleLogin} className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md space-y-6">
-          <h1 className="text-2xl font-bold text-center">Admin Login</h1>
-          <div className="space-y-4">
-            <input name="username" type="text" placeholder="Username" required className="w-full px-4 py-3 border rounded-xl" />
-            <input name="password" type="password" placeholder="Password" required className="w-full px-4 py-3 border rounded-xl" />
-          </div>
-          <button type="submit" className="w-full bg-blue-600 text-white font-bold py-4 rounded-xl hover:bg-blue-700 transition-colors">
-            Login
-          </button>
-        </form>
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-h-screen bg-gray-50 flex">
-      {/* Sidebar */}
-      <div className="w-64 bg-white border-r flex flex-col h-screen sticky top-0 overflow-hidden">
-        <div className="p-6 border-b flex items-center justify-between">
-          <h2 className="font-bold text-xl">Dashboard</h2>
-          <button onClick={() => { localStorage.removeItem('admin_token'); setIsLoggedIn(false); }} className="text-red-500 hover:text-red-700">
-            <LucideIcons.LogOut className="w-5 h-5" />
-          </button>
-        </div>
-        <div className="flex-grow overflow-y-auto pt-4">
-          <div className="px-6 mb-4">
-            <button 
-              onClick={() => setShowCacheStats(!showCacheStats)}
-              className={cn(
-                "w-full flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-bold transition-all",
-                showCacheStats ? "bg-blue-600 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
-              )}
-            >
-              <LucideIcons.Zap className="w-4 h-4" />
-              {showCacheStats ? "Hide Cache Report" : "Cache Report"}
-            </button>
-          </div>
-          <div className="h-px bg-gray-100 mb-4 mx-6" />
-          {sheets && Object.keys(sheets).map(tab => (
-            <button 
-              key={tab} 
-              onClick={() => setActiveTab(tab)}
-              className={cn("w-full text-left px-6 py-3 text-sm font-medium transition-colors border-l-4", activeTab === tab ? "bg-blue-50 text-blue-600 border-blue-600" : "text-gray-500 border-transparent hover:bg-gray-50")}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-grow p-8 overflow-x-auto overflow-y-auto h-screen">
-        <div className="max-w-7xl mx-auto space-y-8">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-1">
-              <h1 className="text-4xl font-bold tracking-tight text-gray-900">{activeTab}</h1>
-              <p className="text-gray-500 text-sm">Manage your website content through Google Sheets.</p>
-            </div>
-            
-            <div className="flex flex-wrap items-center gap-4">
-              <div className="relative">
-                <LucideIcons.Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-                <input 
-                  type="text" 
-                  placeholder="Search settings..." 
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="bg-white border rounded-xl pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-blue-600/20 outline-none w-64"
-                />
-              </div>
-              
-              {message && <motion.span initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className={cn("text-sm font-bold px-4 py-2 rounded-lg bg-white shadow-sm border", message.includes('Error') ? "text-red-600 border-red-100" : "text-green-600 border-green-100")}>{message}</motion.span>}
-              
-              <button 
-                onClick={handleClearCache}
-                disabled={clearingCache}
-                className="bg-white border border-gray-200 text-gray-700 px-6 py-3 rounded-xl font-bold hover:bg-gray-50 disabled:opacity-50 flex items-center gap-2 transition-all active:scale-95"
-              >
-                {clearingCache ? <LucideIcons.RefreshCw className="w-4 h-4 animate-spin" /> : <LucideIcons.Trash2 className="w-4 h-4" />}
-                {clearingCache ? 'Clearing...' : 'Clear Cache'}
-              </button>
-
-              <button 
-                onClick={handleUpdate} 
-                disabled={saving}
-                className="bg-blue-600 text-white px-8 py-3 rounded-xl font-bold hover:bg-blue-700 disabled:opacity-50 flex items-center gap-2 shadow-lg shadow-blue-600/20 transition-all active:scale-95"
-              >
-                {saving ? < LucideIcons.RefreshCw className="w-4 h-4 animate-spin" /> : <LucideIcons.Save className="w-4 h-4" />}
-                {saving ? 'Saving...' : 'Save Changes'}
-              </button>
-            </div>
-          </div>
-
-          {showCacheStats && (
-            <motion.div 
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              className="bg-white rounded-[32px] border border-gray-100 p-8 space-y-6 shadow-sm overflow-hidden"
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="p-3 bg-blue-50 rounded-2xl text-blue-600">
-                    <LucideIcons.Zap className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-gray-900">Cache Report</h3>
-                    <p className="text-sm text-gray-500">Live view of server-side state components.</p>
-                  </div>
-                </div>
-                <button onClick={fetchCacheStats} className="p-2 hover:bg-gray-100 rounded-xl transition-colors">
-                  <LucideIcons.RefreshCw className={cn("w-5 h-5 text-gray-400", loadingStats && "animate-spin")} />
-                </button>
-              </div>
-
-              {loadingStats && !cacheStats ? (
-                <div className="py-12 flex justify-center">
-                  <LucideIcons.Loader2 className="w-8 h-8 text-blue-600 animate-spin" />
-                </div>
-              ) : cacheStats ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b pb-2">
-                      <h4 className="font-bold flex items-center gap-2 text-blue-900">
-                        <LucideIcons.Database className="w-4 h-4 text-blue-600" />
-                        Data Cache
-                      </h4>
-                      <span className="text-[10px] font-bold uppercase tracking-widest bg-blue-50 text-blue-600 px-2 py-1 rounded">TTL: 5 MIN</span>
-                    </div>
-                    {cacheStats.data && cacheStats.data.length > 0 ? (
-                      <div className="space-y-3">
-                        {cacheStats.data.map((item: any, i: number) => (
-                          <div key={i} className="bg-gray-50 p-4 rounded-2xl text-sm flex items-center justify-between border border-gray-100">
-                            <span className="font-medium text-gray-700">{item.id}</span>
-                            <div className="text-right">
-                              <p className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Expires in</p>
-                              <p className="font-mono text-blue-600 font-bold">
-                                {Math.max(0, Math.round((item.expiresAt - Date.now()) / 1000))}s
-                              </p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-gray-400 italic py-4">No data cached.</p>
-                    )}
-                  </div>
-
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between border-b pb-2">
-                      <h4 className="font-bold flex items-center gap-2 text-blue-900">
-                        <LucideIcons.Image className="w-4 h-4 text-purple-600" />
-                        Image Cache
-                      </h4>
-                      <span className="text-[10px] font-bold uppercase tracking-widest bg-purple-50 text-purple-600 px-2 py-1 rounded">TTL: 24 HR</span>
-                    </div>
-                    {cacheStats.images && cacheStats.images.length > 0 ? (
-                      <div className="max-h-[300px] overflow-y-auto pr-2 space-y-2 scrollbar-thin">
-                        <p className="text-[10px] text-gray-400 mb-2">{cacheStats.images.length} items in memory</p>
-                        {cacheStats.images.slice(0, 15).map((item: any, i: number) => (
-                          <div key={i} className="bg-gray-50 p-3 rounded-xl text-[10px] flex items-center justify-between border border-transparent hover:border-purple-100 transition-colors">
-                            <span className="font-mono truncate max-w-[200px] opacity-70">{item.id}</span>
-                            <span className="text-purple-600 uppercase font-bold shrink-0">{item.contentType?.split('/')[1] || 'img'}</span>
-                          </div>
-                        ))}
-                        {cacheStats.images.length > 15 && (
-                          <p className="text-[10px] text-gray-400 text-center pt-2">... and {cacheStats.images.length - 15} more items</p>
-                        )}
-                      </div>
-                    ) : (
-                      <p className="text-sm text-gray-400 italic py-4">No images cached.</p>
-                    )}
-                  </div>
-                </div>
-              ) : null}
-            </motion.div>
-          )}
-
-          {loading ? (
-            <div className="min-h-[400px] bg-white rounded-[32px] border border-gray-100 flex flex-col items-center justify-center gap-4">
-              <LucideIcons.RefreshCw className="w-10 h-10 text-blue-600 animate-spin" />
-              <p className="text-gray-400 font-bold uppercase tracking-widest text-xs">Fetching Latest Data...</p>
-            </div>
-          ) : (
-            sheets && activeTab && sheets[activeTab] && (
-              <div className="space-y-8">
-                {activeTab === 'Settings' ? (
-                  <div className="space-y-8">
-                    {/* Settings Category Tabs */}
-                    <div className="flex flex-wrap gap-2 bg-gray-100/50 p-1.5 rounded-2xl w-fit">
-                      {settingsCategories.map(cat => (
-                        <button 
-                          key={cat} 
-                          onClick={() => { setSettingsActiveTab(cat); setSearchQuery(''); }}
-                          className={cn(
-                            "px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all", 
-                            settingsActiveTab === cat ? "bg-white text-blue-600 shadow-sm" : "text-gray-500 hover:bg-white/50"
-                          )}
-                        >
-                          {cat}
-                        </button>
-                      ))}
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {sheets['Settings'].slice(1)
-                        .filter((row: any) => {
-                          const matchesCategory = settingsActiveTab === 'All' ? true : getCategory(row[0]) === settingsActiveTab;
-                          const matchesSearch = searchQuery ? (row[0] || '').toLowerCase().includes(searchQuery.toLowerCase()) || (row[1] || '').toLowerCase().includes(searchQuery.toLowerCase()) : true;
-                          return searchQuery ? matchesSearch : matchesCategory;
-                        })
-                        .map((row: any) => {
-                          const originalRowIndex = sheets['Settings'].findIndex((r: any) => r[0] === row[0]);
-                          return (
-                            <motion.div 
-                              layout
-                              key={row[0]} 
-                              className="bg-white p-6 rounded-[24px] border border-gray-100 shadow-sm hover:shadow-md transition-all space-y-4"
-                            >
-                              <div className="flex items-center justify-between">
-                                <label className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.2em]">{row[0].replace(/_/g, ' ')}</label>
-                                <LucideIcons.Settings className="w-3 h-3 text-gray-300" />
-                              </div>
-                              <textarea 
-                                value={row[1] || ''}
-                                onChange={(e) => handleCellChange(originalRowIndex, 1, e.target.value)}
-                                className="w-full bg-gray-50/50 border-transparent focus:bg-white focus:ring-2 focus:ring-blue-600/10 rounded-xl px-4 py-3 text-sm min-h-[120px] outline-none transition-all resize-y font-medium text-gray-700"
-                                placeholder={`Enter ${row[0]}...`}
-                              />
-                            </motion.div>
-                          );
-                      })}
-                    </div>
-                  </div>
-                ) : (
-                  <div className="bg-white rounded-[32px] shadow-sm border border-gray-100 overflow-hidden overflow-x-auto">
-                    <table className="w-full text-sm">
-                      <thead className="bg-gray-50/80 border-b">
-                        <tr>
-                          <th className="px-6 py-5 text-left font-bold text-gray-600 w-12 text-[10px] uppercase tracking-widest">#</th>
-                          {sheets[activeTab][0].map((header: string, i: number) => (
-                            <th key={header + i} className="px-6 py-5 text-left font-bold text-gray-600 min-w-[200px] text-[10px] uppercase tracking-widest">{header}</th>
-                          ))}
-                          <th className="px-6 py-5 text-right text-[10px] uppercase tracking-widest">Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {sheets[activeTab].slice(1).map((row: string[], rowIndex: number) => (
-                          <tr key={rowIndex} className="border-b last:border-0 hover:bg-gray-50/50 transition-colors">
-                            <td className="px-6 py-4 text-gray-400 font-mono text-xs">{rowIndex + 1}</td>
-                            {row.map((cell, colIndex) => (
-                              <td key={colIndex} className="px-4 py-3">
-                                <textarea 
-                                  value={cell || ''} 
-                                  onChange={(e) => handleCellChange(rowIndex + 1, colIndex, e.target.value)}
-                                  className="w-full bg-transparent border-transparent focus:border-blue-100 focus:bg-white rounded-xl px-3 py-2 outline-none min-h-[48px] transition-all resize-y"
-                                  rows={1}
-                                />
-                              </td>
-                            ))}
-                            <td className="px-6 py-4 text-right">
-                              <button onClick={() => deleteRow(rowIndex + 1)} className="text-red-400 hover:text-red-600 p-2 hover:bg-red-50 rounded-lg transition-all">
-                                <LucideIcons.Trash2 className="w-4 h-4" />
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                    <div className="p-8 bg-gray-50/50 border-t flex justify-center">
-                       <button onClick={addRow} className="flex items-center gap-3 bg-white border border-blue-100 text-blue-600 font-bold px-8 py-3 rounded-2xl hover:bg-blue-600 hover:text-white transition-all shadow-sm">
-                          <LucideIcons.Plus className="w-5 h-5" />
-                          Add New Row
-                       </button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            )
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 function LogosPage({ type, lang, settings, logos }: { type: 'partners' | 'clients', lang: 'en' | 'ar', settings: any, logos: any[] }) {
   const isAr = lang === 'ar';
   
@@ -2747,10 +2280,14 @@ function LogosPage({ type, lang, settings, logos }: { type: 'partners' | 'client
   return (
     <div className={cn("min-h-screen bg-white", isAr ? "font-arabic" : "font-sans")} dir={isAr ? "rtl" : "ltr"}>
       <Helmet>
-        <title>{seoTitle}</title>
-        {seoDesc && <meta name="description" content={seoDesc} />}
-        {seoKeywords && <meta name="keywords" content={seoKeywords} />}
-        {ogImage && <meta property="og:image" content={ogImage} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={ogImage || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
       <div className="max-w-[1600px] mx-auto px-6 py-24 space-y-16">
         <div className="text-center space-y-4">
@@ -2802,20 +2339,20 @@ function UnitDetails({ lang, settings, units }: { lang: 'en' | 'ar', settings: a
   return (
     <div className={cn("min-h-screen bg-white", isAr ? "font-arabic" : "font-sans")} dir={isAr ? "rtl" : "ltr"}>
       <Helmet>
-        <title>{seoTitle}</title>
-        <meta name="description" content={seoDesc} />
-        {seoKeywords && <meta name="keywords" content={seoKeywords} />}
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
         {settings?.favicon_url && <link rel="icon" href={settings.favicon_url} />}
         {/* OpenGraph / Facebook */}
         <meta property="og:type" content="website" />
-        <meta property="og:title" content={seoTitle} />
-        <meta property="og:description" content={seoDesc} />
-        <meta property="og:image" content={unit.image} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={unit.image || GLOBAL_SEO_OG_IMAGE} />
         {/* Twitter */}
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={seoTitle} />
-        <meta name="twitter:description" content={seoDesc} />
-        <meta name="twitter:image" content={unit.image} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="twitter:image" content={unit.image || GLOBAL_SEO_OG_IMAGE} />
       </Helmet>
       
       <main className="max-w-[1600px] mx-auto px-6 py-12 lg:py-24">
@@ -2964,7 +2501,7 @@ function UnitDetails({ lang, settings, units }: { lang: 'en' | 'ar', settings: a
             {/* Left Column (Start/Right in RTL): Image */}
             <div className="rounded-[40px] overflow-hidden shadow-2xl h-full min-h-[400px] lg:min-h-[600px]">
               <img 
-                src={unit.unit_extra_image || 'https://images.unsplash.com/photo-1600607687940-c52fb0729a5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80'} 
+                src={unit.unit_extra_image || '/images/1STCZsavuuOgpFG2WOiVcjFdw0yiOyruI.jpg'} 
                 alt={isAr ? unit.unit_2nd_title_ar : unit.unit_2nd_title_en}
                 className="w-full h-full object-cover"
                 referrerPolicy="no-referrer"
@@ -3006,10 +2543,14 @@ function SubsiteLayout({ data, lang, children }: { data: any, lang: 'en' | 'ar',
   return (
     <div className={cn("min-h-screen bg-gray-50 text-gray-900", isAr ? "font-arabic" : "font-sans")} dir={isAr ? "rtl" : "ltr"}>
       <Helmet>
-        <title>{siteName}</title>
-        <meta name="description" content={siteDesc} />
-        <meta name="keywords" content={siteKeywords} />
-        <meta property="og:image" content={data.image_url} />
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta property="og:image" content={data.image_url || GLOBAL_SEO_OG_IMAGE} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
 
       <header className="bg-white shadow-sm sticky top-0 z-10">
@@ -3115,9 +2656,13 @@ function SubsitePage({ data, lang }: { data: any, lang: 'en' | 'ar' }) {
   return (
     <div className="max-w-3xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-100 p-8 sm:p-12 overflow-hidden">
       <Helmet>
-        <title>{(isAr ? data.name_ar : data.name_en) || data.name_en || data.name_ar || 'megpump.com'} - {(isAr ? page.name_ar : page.name_en) || page.name_en || page.name_ar}</title>
-        <meta name="description" content={(isAr ? page.description_ar : page.description_en) || page.description_en || page.description_ar} />
-        <meta name="keywords" content={(isAr ? page.keywords_ar : page.keywords_en) || page.keywords_en || page.keywords_ar} />
+        <title>{GLOBAL_SEO_TITLE}</title>
+        <meta name="description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="keywords" content={GLOBAL_SEO_KEYWORDS} />
+        <meta property="og:title" content={GLOBAL_SEO_TITLE} />
+        <meta property="og:description" content={GLOBAL_SEO_DESCRIPTION} />
+        <meta name="twitter:title" content={GLOBAL_SEO_TITLE} />
+        <meta name="twitter:description" content={GLOBAL_SEO_DESCRIPTION} />
       </Helmet>
 
       {page.image_url && (
